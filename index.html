@@ -1,0 +1,989 @@
+python3 << 'PYEOF'
+import sys
+sys.path.insert(0, '/tmp')
+from images import images
+
+html = f"""<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ristorante Rosso Fuoco – Eralis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{{
+  --red:#c0392b;--red-dark:#922b21;--cream:#fdf6ee;--warm-white:#fffbf5;
+  --gold:#c9a84c;--gold-light:#e8d5a3;--charcoal:#2c2c2c;--gray:#6b6b6b;
+  --light-gray:#f0ebe3;--border:#e8ddd0;
+}}
+*{{margin:0;padding:0;box-sizing:border-box;}}
+html{{scroll-behavior:smooth;}}
+body{{font-family:'Montserrat',sans-serif;background:var(--warm-white);color:var(--charcoal);overflow-x:hidden;}}
+
+/* NAV */
+nav{{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,251,245,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px;}}
+.nav-logo{{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--red);letter-spacing:.05em;text-decoration:none;}}
+.nav-logo span{{color:var(--charcoal);font-weight:300;font-style:italic;}}
+.nav-links{{display:flex;align-items:center;gap:1.6rem;list-style:none;}}
+.nav-links a{{text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);transition:color .2s;}}
+.nav-links a:hover{{color:var(--red);}}
+.lang-switcher{{display:flex;gap:.4rem;}}
+.lang-btn{{background:none;border:1px solid var(--border);padding:.2rem .45rem;border-radius:3px;font-size:.65rem;font-weight:600;letter-spacing:.08em;cursor:pointer;color:var(--gray);transition:all .2s;font-family:'Montserrat',sans-serif;}}
+.lang-btn:hover,.lang-btn.active{{background:var(--red);color:#fff;border-color:var(--red);}}
+.nav-cta{{background:var(--red);color:#fff!important;padding:.5rem 1.2rem;border-radius:2px;transition:background .2s!important;}}
+.nav-cta:hover{{background:var(--red-dark)!important;color:#fff!important;}}
+.hamburger{{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}}
+.hamburger span{{width:24px;height:2px;background:var(--charcoal);display:block;transition:all .3s;}}
+
+/* HERO */
+.hero{{margin-top:70px;height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}}
+.hero-text{{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;background:var(--cream);}}
+.hero-eyebrow{{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;}}
+.hero-title{{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,4vw,3.8rem);font-weight:300;line-height:1.15;color:var(--charcoal);margin-bottom:1.5rem;}}
+.hero-title em{{font-style:italic;color:var(--red);}}
+.hero-subtitle{{font-size:.875rem;font-weight:300;line-height:1.8;color:var(--gray);max-width:420px;margin-bottom:2.5rem;}}
+.hero-actions{{display:flex;gap:1rem;flex-wrap:wrap;}}
+.btn-primary{{background:var(--red);color:#fff;padding:.85rem 2rem;border-radius:2px;text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s;display:inline-block;font-family:'Montserrat',sans-serif;}}
+.btn-primary:hover{{background:var(--red-dark);}}
+.btn-secondary{{background:transparent;color:var(--charcoal);padding:.85rem 2rem;border-radius:2px;text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--charcoal);cursor:pointer;transition:all .2s;display:inline-block;font-family:'Montserrat',sans-serif;}}
+.btn-secondary:hover{{background:var(--charcoal);color:#fff;}}
+.hero-image{{position:relative;overflow:hidden;}}
+.hero-image img{{width:100%;height:100%;object-fit:cover;transition:transform 8s ease;}}
+.hero-image:hover img{{transform:scale(1.03);}}
+.hero-badge{{position:absolute;bottom:2rem;left:2rem;background:rgba(255,251,245,.95);padding:1rem 1.5rem;border-left:3px solid var(--red);}}
+.hero-badge p{{font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;}}
+.hero-badge strong{{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--charcoal);display:block;}}
+
+/* SECTIONS */
+section{{padding:6rem 2rem;}}
+.section-header{{text-align:center;margin-bottom:4rem;}}
+.section-eyebrow{{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem;display:block;}}
+.section-title{{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,2.8rem);font-weight:300;color:var(--charcoal);line-height:1.2;}}
+.section-title em{{font-style:italic;color:var(--red);}}
+.section-divider{{width:60px;height:2px;background:var(--gold);margin:1.5rem auto;border:none;}}
+.section-desc{{color:var(--gray);font-size:.9rem;line-height:1.8;max-width:620px;margin:0 auto;}}
+
+/* ABOUT */
+.about{{background:var(--warm-white);}}
+.about-grid{{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}}
+.about-images{{position:relative;height:500px;}}
+.about-img-main{{width:72%;height:380px;object-fit:cover;position:absolute;top:0;left:0;box-shadow:8px 8px 40px rgba(0,0,0,.12);}}
+.about-img-accent{{width:55%;height:260px;object-fit:cover;position:absolute;bottom:0;right:0;box-shadow:-4px 4px 30px rgba(0,0,0,.1);border:5px solid var(--warm-white);}}
+.about-text .section-header{{text-align:left;margin-bottom:1.5rem;}}
+.about-text .section-divider{{margin:1rem 0;}}
+.about-text p{{color:var(--gray);font-size:.9rem;line-height:1.9;margin-bottom:1rem;}}
+.about-stats{{display:flex;gap:2.5rem;margin:2rem 0;}}
+.stat{{text-align:center;}}
+.stat-num{{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;color:var(--red);line-height:1;}}
+.stat-label{{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gray);}}
+
+/* GALLERY */
+.gallery{{background:var(--cream);}}
+.gallery-grid{{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:1rem;}}
+.gallery-item{{position:relative;overflow:hidden;border-radius:2px;cursor:pointer;}}
+.gallery-item:first-child{{grid-column:1/2;grid-row:1/3;}}
+.gallery-item img{{width:100%;height:100%;object-fit:cover;min-height:220px;transition:transform .5s ease;display:block;}}
+.gallery-item:first-child img{{min-height:460px;}}
+.gallery-item:hover img{{transform:scale(1.05);}}
+.gallery-overlay{{position:absolute;inset:0;background:linear-gradient(to top,rgba(192,57,43,.75) 0%,transparent 60%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1.2rem;}}
+.gallery-item:hover .gallery-overlay{{opacity:1;}}
+.gallery-label{{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;}}
+
+/* MENU */
+.menu-section{{background:var(--warm-white);}}
+.menu-categories{{max-width:960px;margin:0 auto;}}
+.menu-tabs{{display:flex;gap:.5rem;justify-content:center;margin-bottom:3rem;flex-wrap:wrap;}}
+.menu-tab{{background:none;border:1.5px solid var(--border);padding:.6rem 1.3rem;border-radius:2px;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--gray);font-family:'Montserrat',sans-serif;transition:all .2s;}}
+.menu-tab.active,.menu-tab:hover{{background:var(--red);color:#fff;border-color:var(--red);}}
+.menu-panel{{display:none;}}
+.menu-panel.active{{display:block;}}
+.menu-list{{display:flex;flex-direction:column;gap:0;}}
+.menu-item{{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--border);}}
+.menu-item:last-child{{border-bottom:none;}}
+.menu-item-left{{flex:1;}}
+.menu-item-name{{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--charcoal);margin-bottom:.2rem;}}
+.menu-item-desc{{font-size:.75rem;color:var(--gray);font-style:italic;}}
+.menu-item-price{{font-size:.88rem;font-weight:600;color:var(--red);margin-left:1.5rem;white-space:nowrap;}}
+.menu-col-2{{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;}}
+.menu-section-title{{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--charcoal);margin:2rem 0 .5rem;padding-bottom:.5rem;border-bottom:2px solid var(--gold-light);}}
+
+/* COCKTAILS */
+.cocktails{{background:var(--cream);}}
+.cocktails-layout{{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}}
+.cocktail-img{{position:relative;}}
+.cocktail-img img{{width:100%;height:480px;object-fit:cover;box-shadow:12px 12px 50px rgba(0,0,0,.12);}}
+.cocktail-img::before{{content:'';position:absolute;top:-20px;left:-20px;right:20px;bottom:20px;border:2px solid var(--gold-light);z-index:-1;}}
+.cocktail-grid{{display:grid;grid-template-columns:1fr 1fr;gap:0;}}
+.cocktail-item{{display:flex;align-items:center;justify-content:space-between;padding:.75rem .5rem;border-bottom:1px solid var(--border);gap:.5rem;}}
+.cocktail-item:nth-child(odd){{padding-right:1.5rem;}}
+.cocktail-item:nth-child(even){{padding-left:1.5rem;border-left:1px solid var(--border);}}
+.cocktail-name{{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--charcoal);}}
+.cocktail-price{{font-size:.8rem;font-weight:600;color:var(--red);white-space:nowrap;}}
+.cocktail-note{{margin-top:1.5rem;padding:1rem 1.5rem;background:var(--warm-white);border-left:3px solid var(--gold);font-size:.8rem;color:var(--gray);line-height:1.6;}}
+
+/* KARAOKE */
+.karaoke{{background:var(--charcoal);color:#fff;}}
+.karaoke-layout{{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}}
+.karaoke .section-header{{text-align:left;margin-bottom:2rem;}}
+.karaoke .section-title{{color:#fff;}}
+.karaoke .section-eyebrow{{color:var(--gold);}}
+.karaoke-text p{{color:#bbb;font-size:.9rem;line-height:1.9;margin-bottom:1rem;}}
+.karaoke-features{{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;}}
+.karaoke-feature{{background:rgba(255,255,255,.05);padding:1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:2px;}}
+.karaoke-feature-icon{{font-size:1.5rem;margin-bottom:.5rem;}}
+.karaoke-feature-title{{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}}
+.karaoke-feature-text{{font-size:.78rem;color:#999;line-height:1.5;}}
+.karaoke-img img{{width:100%;height:450px;object-fit:cover;box-shadow:-12px 12px 50px rgba(0,0,0,.4);}}
+
+/* DINING */
+.dining{{background:var(--light-gray);}}
+.dining-grid{{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;}}
+.dining-card{{overflow:hidden;box-shadow:0 4px 30px rgba(0,0,0,.1);}}
+.dining-card img{{width:100%;height:350px;object-fit:cover;transition:transform .5s;display:block;}}
+.dining-card:hover img{{transform:scale(1.04);}}
+.dining-card-info{{padding:1.5rem;background:#fff;}}
+.dining-card-title{{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--charcoal);margin-bottom:.5rem;}}
+.dining-card-desc{{font-size:.82rem;color:var(--gray);line-height:1.7;}}
+
+/* ALLERGENS */
+.allergens{{background:var(--warm-white);}}
+.allergen-grid{{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;}}
+.allergen-item{{background:var(--cream);border:1px solid var(--border);padding:.75rem 1rem;display:flex;align-items:flex-start;gap:.6rem;}}
+.allergen-num{{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--red);font-weight:600;line-height:1;min-width:1.4rem;}}
+.allergen-text{{font-size:.72rem;color:var(--gray);line-height:1.4;}}
+.allergen-text strong{{display:block;color:var(--charcoal);font-size:.78rem;margin-bottom:.1rem;}}
+
+/* BOOKING */
+.booking{{background:var(--cream);}}
+.booking-layout{{max-width:800px;margin:0 auto;text-align:center;}}
+.booking-widget-wrap{{margin:2rem 0;padding:2.5rem;background:var(--warm-white);border:1px solid var(--border);}}
+.resos-booking-widget{{display:inline-block!important;background:var(--red)!important;color:#fff!important;padding:1rem 3rem!important;font-family:'Montserrat',sans-serif!important;font-size:.8rem!important;font-weight:600!important;letter-spacing:.15em!important;text-transform:uppercase!important;text-decoration:none!important;border-radius:2px!important;}}
+.booking-info{{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:3rem 0;text-align:center;}}
+.booking-info-item{{padding:1.5rem;border:1px solid var(--border);background:var(--warm-white);}}
+.booking-info-icon{{font-size:1.8rem;margin-bottom:.75rem;}}
+.booking-info-title{{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--red);margin-bottom:.5rem;}}
+.booking-info-text{{font-size:.82rem;color:var(--gray);line-height:1.6;}}
+
+/* FOOTER */
+footer{{background:var(--charcoal);color:#fff;padding:4rem 2rem 2rem;}}
+.footer-grid{{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}}
+.footer-brand-name{{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:1rem;}}
+.footer-brand-name span{{color:var(--red);}}
+.footer-brand-desc{{font-size:.8rem;color:#999;line-height:1.8;}}
+.footer-col-title{{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin-bottom:1.2rem;}}
+.footer-links{{list-style:none;}}
+.footer-links li{{margin-bottom:.6rem;}}
+.footer-links a{{color:#999;text-decoration:none;font-size:.82rem;transition:color .2s;}}
+.footer-links a:hover{{color:#fff;}}
+.footer-contact-item{{margin-bottom:.75rem;}}
+.footer-contact-label{{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);}}
+.footer-contact-val{{font-size:.82rem;color:#ccc;margin-top:.1rem;}}
+.footer-bottom{{max-width:1100px;margin:0 auto;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}}
+.footer-bottom p{{font-size:.75rem;color:#666;}}
+
+/* ANIMATIONS */
+.fade-up{{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}}
+.fade-up.visible{{opacity:1;transform:translateY(0);}}
+
+/* MOBILE */
+@media(max-width:900px){{
+  .hero{{grid-template-columns:1fr;height:auto;}}
+  .hero-image{{height:300px;}}
+  .hero-text{{padding:3rem 2rem;}}
+  .about-grid,.cocktails-layout,.karaoke-layout,.dining-grid{{grid-template-columns:1fr;gap:3rem;}}
+  .about-images{{height:300px;}}
+  .cocktail-img img,.karaoke-img img{{height:280px;}}
+  .karaoke-img{{order:-1;}}
+  .gallery-grid{{grid-template-columns:1fr 1fr;}}
+  .gallery-item:first-child{{grid-column:1/3;grid-row:1;}}
+  .footer-grid{{grid-template-columns:1fr 1fr;gap:2rem;}}
+  .booking-info{{grid-template-columns:1fr;}}
+  .nav-links{{display:none;}}
+  .nav-links.open{{display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:var(--warm-white);padding:2rem;border-bottom:1px solid var(--border);z-index:999;gap:1rem;}}
+  .hamburger{{display:flex;}}
+  .lang-switcher{{display:none;}}
+  .menu-col-2{{grid-template-columns:1fr;}}
+  .allergen-grid{{grid-template-columns:repeat(2,1fr);}}
+}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Rosso Fuoco <span>Eralis</span></a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#chi-siamo" data-i18n="nav_about">Chi Siamo</a></li>
+    <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+    <li><a href="#cocktails" data-i18n="nav_cocktails">Cocktail</a></li>
+    <li><a href="#karaoke" data-i18n="nav_karaoke">Karaoke</a></li>
+    <li><a href="#sale" data-i18n="nav_rooms">Le Sale</a></li>
+    <li><a href="#prenotazione" class="nav-cta" data-i18n="nav_book">Prenota</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('it')">IT</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  </div>
+</nav>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text fade-up">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Cucina Italiana · Napoli</p>
+    <h1 class="hero-title"><span data-i18n="hero_title1">La vera</span><br><em data-i18n="hero_title2">cucina italiana</em><br><span data-i18n="hero_title3">nel cuore di Eralis</span></h1>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">Benvenuti al Ristorante Rosso Fuoco, dove la tradizione napoletana incontra l'accoglienza autentica. Pizza nel forno a legna, pasta fresca e dessert artigianali.</p>
+    <div class="hero-actions">
+      <a href="#prenotazione" class="btn-primary" data-i18n="btn_book">Prenota un Tavolo</a>
+      <a href="#menu" class="btn-secondary" data-i18n="btn_menu">Scopri il Menu</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="{images['pizza_seafood']}" alt="Pizza ai frutti di mare">
+    <div class="hero-badge">
+      <p data-i18n="badge_label">La nostra specialità</p>
+      <strong data-i18n="badge_val">Pizza nel Forno a Legna</strong>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo" class="about">
+  <div class="about-grid">
+    <div class="about-images fade-up">
+      <img class="about-img-main" src="{images['pizza_oven']}" alt="Il nostro forno a legna">
+      <img class="about-img-accent" src="{images['pizza_prosciutto']}" alt="Pizza prosciutto e rucola">
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="about_eyebrow">La Nostra Storia</span>
+        <h2 class="section-title"><span data-i18n="about_title1">Passione per la </span><em data-i18n="about_title2">tradizione</em></h2>
+        <hr class="section-divider">
+      </div>
+      <p data-i18n="about_p1">Il Ristorante Rosso Fuoco nasce dall'amore per la cucina italiana autentica. Ogni piatto racconta una storia di famiglia, di ricette tramandate di generazione in generazione.</p>
+      <p data-i18n="about_p2">Il nostro forno a legna è il cuore pulsante della cucina: qui le pizze vengono cotte ad alta temperatura, con impasti lievitati naturalmente per oltre 24 ore, garantendo una digeribilità eccellente e un sapore ineguagliabile.</p>
+      <p data-i18n="about_p3">Oltre alla pizza, offriamo paste fresche, secondi di carne e pesce, una selezione di cucina cinese autentica e dessert artigianali preparati ogni giorno.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">24h</div><div class="stat-label" data-i18n="stat_dough">Lievitazione</div></div>
+        <div class="stat"><div class="stat-num">450°</div><div class="stat-label" data-i18n="stat_temp">Forno a Legna</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-i18n="stat_fresh">Ingredienti Freschi</div></div>
+      </div>
+      <a href="#menu" class="btn-primary" data-i18n="btn_discover">Scopri il Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow" data-i18n="gallery_eyebrow">I Nostri Piatti</span>
+    <h2 class="section-title"><span data-i18n="gallery_title1">Una </span><em data-i18n="gallery_title2">festa</em><span data-i18n="gallery_title3"> per gli occhi</span></h2>
+    <hr class="section-divider">
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-up">
+      <img src="{images['pizza_prosciutto']}" alt="Pizza Prosciutto e Rucola">
+      <div class="gallery-overlay"><span class="gallery-label">Pizza Prosciutto &amp; Rucola</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="{images['pizza_salami']}" alt="Pizza Salamino">
+      <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal2">Pizza Salamino</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="{images['pasta_squid']}" alt="Linguine ai Calamari">
+      <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal3">Linguine ai Calamari</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="{images['beef_stew']}" alt="Spezzatino di Manzo">
+      <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal4">Spezzatino di Manzo</span></div>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="{images['eclair']}" alt="Dessert">
+      <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal5">Dessert del Giorno</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow" data-i18n="menu_eyebrow">La Nostra Proposta</span>
+    <h2 class="section-title"><span data-i18n="menu_title1">Il </span><em data-i18n="menu_title2">Menu</em></h2>
+    <hr class="section-divider">
+    <p class="section-desc" data-i18n="menu_desc">Ingredienti freschi, ricette tradizionali e tanta passione in ogni piatto.</p>
+  </div>
+  <div class="menu-categories fade-up">
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showTab('pizze')" data-i18n="tab_pizza">Pizze</button>
+      <button class="menu-tab" onclick="showTab('calzoni')" data-i18n="tab_calzoni">Calzoni</button>
+      <button class="menu-tab" onclick="showTab('primi')" data-i18n="tab_primi">Primi Piatti</button>
+      <button class="menu-tab" onclick="showTab('secondi')" data-i18n="tab_secondi">Secondi</button>
+      <button class="menu-tab" onclick="showTab('contorni')" data-i18n="tab_contorni">Contorni</button>
+      <button class="menu-tab" onclick="showTab('dolci')" data-i18n="tab_dolci">Dolci &amp; Caffè</button>
+      <button class="menu-tab" onclick="showTab('bevande')" data-i18n="tab_bevande">Bevande</button>
+      <button class="menu-tab" onclick="showTab('cinese')" data-i18n="tab_cinese">Cucina Cinese</button>
+    </div>
+
+    <!-- PIZZE ROSSE -->
+    <div class="menu-panel active" id="tab-pizze">
+      <p class="menu-section-title" data-i18n="pizza_rossa">🍕 Pizza Rossa</p>
+      <div class="menu-col-2">
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Margherita</div><div class="menu-item-desc">Pomodoro, mozzarella, basilico</div></div><div class="menu-item-price">€ 6,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salsiccia</div><div class="menu-item-desc">Pomodoro, mozzarella, salsiccia</div></div><div class="menu-item-price">€ 7,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salsiccia e Cipolle</div><div class="menu-item-desc">Pomodoro, mozzarella, salsiccia, cipolle</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Friarielli e Salsiccia</div><div class="menu-item-desc">Mozzarella, friarielli, salsiccia</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Speck e Mascarpone</div><div class="menu-item-desc">Pomodoro, mozzarella, speck, mascarpone</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salame Piccante</div><div class="menu-item-desc">Mozzarella, salame piccante</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Campagnola</div><div class="menu-item-desc">Mozzarella, salame piccante, funghi, zucchine, peperoni, olive</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Paradiso</div><div class="menu-item-desc">Mozzarella, prosciutto cotto, carciofi</div></div><div class="menu-item-price">€ 7,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Golosa</div><div class="menu-item-desc">Pomodoro, mozzarella, prosciutto crudo, scamorza</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fiorentina</div><div class="menu-item-desc">Pomodoro, salame toscano, peperoni, olive</div></div><div class="menu-item-price">€ 8,00</div></div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Principessa</div><div class="menu-item-desc">Pomodoro, stracchino, funghi porcini</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Frutti di Mare</div><div class="menu-item-desc">Pomodoro, mozzarella, frutti di mare</div></div><div class="menu-item-price">€ 10,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salmone</div><div class="menu-item-desc">Mozzarella, salmone, rucola</div></div><div class="menu-item-price">€ 9,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Capricciosa</div><div class="menu-item-desc">Würstel, funghi, olive, carciofi, prosciutto cotto</div></div><div class="menu-item-price">€ 9,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Prosciutto e Funghi</div><div class="menu-item-desc">Pomodoro, mozzarella, prosciutto, funghi</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Funghi</div><div class="menu-item-desc">Pomodoro, mozzarella, funghi champignon</div></div><div class="menu-item-price">€ 7,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Porcini</div><div class="menu-item-desc">Pomodoro, mozzarella, porcini</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pizza Coperta</div><div class="menu-item-desc">Pomodoro, mozzarella, melanzane, scamorza, olive</div></div><div class="menu-item-price">€ 8,00</div></div>
+        </div>
+      </div>
+      <p class="menu-section-title" style="margin-top:2.5rem" data-i18n="pizza_bianca">🍕 Pizza Bianca</p>
+      <div class="menu-col-2">
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Prosciutto Cotto</div><div class="menu-item-desc">Mozzarella, prosciutto cotto</div></div><div class="menu-item-price">€ 7,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Prosciutto Crudo</div><div class="menu-item-desc">Mozzarella, prosciutto crudo</div></div><div class="menu-item-price">€ 8,00</div></div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Primavera</div><div class="menu-item-desc">Mozzarella, rucola, bufala, prosciutto crudo, pomodorini</div></div><div class="menu-item-price">€ 9,50</div></div>
+        </div>
+      </div>
+      <p class="menu-section-title" style="margin-top:2.5rem" data-i18n="pizza_speciale">⭐ Pizza Speciale</p>
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pizzolo</div><div class="menu-item-desc" data-i18n="speciale_choice">A scelta dello chef</div></div><div class="menu-item-price">—</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Saltimbocca</div><div class="menu-item-desc" data-i18n="speciale_choice">A scelta dello chef</div></div><div class="menu-item-price">—</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Colaceno</div><div class="menu-item-desc"></div></div><div class="menu-item-price">€ 3,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Covaccino con Prosciutto e Rucola</div><div class="menu-item-desc"></div></div><div class="menu-item-price">€ 8,00</div></div>
+      </div>
+    </div>
+
+<!-- CALZONI -->
+    <div class="menu-panel" id="tab-calzoni">
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone Classico</div><div class="menu-item-desc">Pomodoro, mozzarella, prosciutto cotto</div></div><div class="menu-item-price">€ 7,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone Bomba</div><div class="menu-item-desc">Pomodoro, mozzarella, salamino, 'nduja</div></div><div class="menu-item-price">€ 8,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone Farcito</div><div class="menu-item-desc">Mozzarella, prosciutto cotto, funghi, würstel, carciofi</div></div><div class="menu-item-price">€ 10,00</div></div>
+      </div>
+    </div>
+
+    <!-- PRIMI -->
+    <div class="menu-panel" id="tab-primi">
+      <div class="menu-col-2">
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Linguine all'Astice <span style="font-size:.65rem;color:var(--red)">(x2p)</span></div><div class="menu-item-desc">Per due persone</div></div><div class="menu-item-price">€ 50,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti allo Scoglio</div><div class="menu-item-desc">Frutti di mare misti, pomodoro, aglio</div></div><div class="menu-item-price">€ 12,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti agli Scampi</div><div class="menu-item-desc">Scampi, pomodoro, aglio, prezzemolo</div></div><div class="menu-item-price">€ 15,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti alle Vongole Veraci</div><div class="menu-item-desc">Vongole veraci, aglio, prezzemolo, vino bianco</div></div><div class="menu-item-price">€ 12,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Penne al Salmone</div><div class="menu-item-desc">Salmone affumicato, panna, erbe aromatiche</div></div><div class="menu-item-price">€ 9,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliatelle Funghi Porcini e Speck</div><div class="menu-item-desc">Funghi porcini freschi, speck, crema</div></div><div class="menu-item-price">€ 10,00</div></div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Risotto alla Pescatora</div><div class="menu-item-desc">Frutti di mare misti, pomodoro, prezzemolo</div></div><div class="menu-item-price">€ 12,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Risotto con Funghi Porcini</div><div class="menu-item-desc">Funghi porcini, parmigiano, burro</div></div><div class="menu-item-price">€ 10,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Risotto di Seppia Nera</div><div class="menu-item-desc">Seppia, nero di seppia, aglio, prezzemolo</div></div><div class="menu-item-price">€ 10,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pasta al Ragù Bolognese</div><div class="menu-item-desc">Ragù di carne misto, pomodoro, parmigiano</div></div><div class="menu-item-price">€ 8,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gnocchi con Zucchine e Gamberi</div><div class="menu-item-desc">Gnocchi fatti in casa, zucchine, gamberi</div></div><div class="menu-item-price">€ 9,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliolini con Zucchine e Gamberi</div><div class="menu-item-desc">Tagliolini freschi, zucchine, gamberi, aglio</div></div><div class="menu-item-price">€ 9,00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECONDI -->
+    <div class="menu-panel" id="tab-secondi">
+      <div class="menu-col-2">
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Grigliata Mista di Pesce</div><div class="menu-item-desc">Selezione di pesce fresco alla griglia</div></div><div class="menu-item-price">€ 15,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Frittura Mista di Pesce</div><div class="menu-item-desc">Selezione di pesce fritto croccante</div></div><div class="menu-item-price">€ 15,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Scampi e Gamberi alla Griglia</div><div class="menu-item-desc">Scampi e gamberi freschi, limone, olio EVO</div></div><div class="menu-item-price">€ 18,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Orata / Branzino alla Griglia</div><div class="menu-item-desc">400–600g, con limone e olio EVO</div></div><div class="menu-item-price">€ 20,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Branzino con Sale</div><div class="menu-item-desc">Branzino intero in crosta di sale</div></div><div class="menu-item-price">€ 20,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Branzino al Forno</div><div class="menu-item-desc">Con patate, olive, pomodorini e capperi</div></div><div class="menu-item-price">€ 25,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rombo al Forno</div><div class="menu-item-desc">Rombo intero al forno con erbe aromatiche</div></div><div class="menu-item-price">€ 35,00</div></div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bistecca alla Fiorentina</div><div class="menu-item-desc">Manzo di prima scelta, sale grosso, rosmarino</div></div><div class="menu-item-price">€ 35,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Costata di Manzo alla Griglia</div><div class="menu-item-desc">Taglio premium, cotta al punto giusto</div></div><div class="menu-item-price">€ 35,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Scaloppine di Petto Pollo ai Funghi Porcini</div><div class="menu-item-desc">Petto di pollo, funghi porcini, salsa al vino bianco</div></div><div class="menu-item-price">€ 12,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Grigliata Mista di Carne</div><div class="menu-item-desc">Selezione di carni miste alla griglia</div></div><div class="menu-item-price">€ 15,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliata di Manzo con Rucola e Grana</div><div class="menu-item-desc">Manzo, rucola fresca, grana padano, olio EVO</div></div><div class="menu-item-price">€ 15,00</div></div>
+          <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tagliata di Manzo con Funghi Porcini</div><div class="menu-item-desc">Manzo, funghi porcini freschi, olio EVO</div></div><div class="menu-item-price">€ 12,00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTORNI -->
+    <div class="menu-panel" id="tab-contorni">
+      <div class="menu-list" style="max-width:500px">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Verdure alla Griglia</div></div><div class="menu-item-price">€ 6,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spinaci con Burro</div></div><div class="menu-item-price">€ 5,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Patatine Fritte</div></div><div class="menu-item-price">€ 5,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Insalata Mista</div></div><div class="menu-item-price">€ 5,00</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Patate al Forno</div></div><div class="menu-item-price">€ 5,00</div></div>
+      </div>
+    </div>
+
+    <!-- DOLCI E CAFFE -->
+    <div class="menu-panel" id="tab-dolci">
+      <div class="menu-col-2">
+        <div>
+          <p class="menu-section-title" data-i18n="dolci_title">🍰 Dolci</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Torta Paradiso</div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tiramisù</div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Sorbetto al Limone</div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mochi Pistacchio / Cioccolato</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mochi Matcha / Mango</div></div><div class="menu-item-price">€ 5,00</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="menu-section-title" data-i18n="caffe_title">☕ Caffè</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caffè Espresso</div></div><div class="menu-item-price">€ 1,20</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caffè Macchiato</div></div><div class="menu-item-price">€ 1,30</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cappuccino</div></div><div class="menu-item-price">€ 1,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caffè Decaffeinato</div></div><div class="menu-item-price">€ 1,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caffè Corretto</div></div><div class="menu-item-price">€ 2,00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEVANDE -->
+    <div class="menu-panel" id="tab-bevande">
+      <div class="menu-col-2">
+        <div>
+          <p class="menu-section-title" data-i18n="bev_soft">🥤 Analcolici</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Acqua Naturale</div><div class="menu-item-desc">0.5L / 1L</div></div><div class="menu-item-price">€ 1,50 / 2,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Acqua Frizzante</div><div class="menu-item-desc">0.5L / 1L</div></div><div class="menu-item-price">€ 1,50 / 2,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Coca Cola &amp; Zero</div><div class="menu-item-desc">330ml</div></div><div class="menu-item-price">€ 2,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fanta</div><div class="menu-item-desc">330ml</div></div><div class="menu-item-price">€ 2,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Estathé Limone / Pesca</div><div class="menu-item-desc">330ml</div></div><div class="menu-item-price">€ 2,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Red Bull</div><div class="menu-item-desc">250ml</div></div><div class="menu-item-price">€ 2,50</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="menu-section-title" data-i18n="bev_beer">🍺 Birre</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ceres</div><div class="menu-item-desc">33cl</div></div><div class="menu-item-price">€ 3,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tennent's</div><div class="menu-item-desc">33cl</div></div><div class="menu-item-price">€ 3,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Beck's</div><div class="menu-item-desc">33cl</div></div><div class="menu-item-price">€ 3,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Castello</div><div class="menu-item-desc">33cl</div></div><div class="menu-item-price">€ 3,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Corona</div><div class="menu-item-desc">33cl</div></div><div class="menu-item-price">€ 3,50</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Moretti</div><div class="menu-item-desc">33cl / 66cl</div></div><div class="menu-item-price">€ 2,50 / 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Heineken</div><div class="menu-item-desc">66cl</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ichnusa</div><div class="menu-item-desc">66cl</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Peroni</div><div class="menu-item-desc">66cl</div></div><div class="menu-item-price">€ 5,00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- CUCINA CINESE -->
+    <div class="menu-panel" id="tab-cinese">
+      <div class="menu-col-2">
+        <div>
+          <p class="menu-section-title">🥟 Antipasti</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Involtini Primavera <span style="font-size:.75rem">春卷</span></div><div class="menu-item-desc">1 pz</div></div><div class="menu-item-price">€ 2,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nuvolette di Gamberi <span style="font-size:.75rem">虾片</span></div></div><div class="menu-item-price">€ 4,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Wakame</div></div><div class="menu-item-price">€ 5,00</div></div>
+          </div>
+          <p class="menu-section-title" style="margin-top:1.5rem">🍜 Zuppe</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Zuppa con Pollo e Mais <span style="font-size:.75rem">玉米鸡丝汤</span></div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Zuppa Asparagi e Polpa di Granchio <span style="font-size:.75rem">芦笋蟹肉汤</span></div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Zuppa Agrodolce <span style="font-size:.75rem">酸辣汤</span></div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Zuppa Pomodoro e Uova <span style="font-size:.75rem">西红柿蛋汤</span></div></div><div class="menu-item-price">€ 5,00</div></div>
+          </div>
+          <p class="menu-section-title" style="margin-top:1.5rem">🥟 Ravioli &amp; Dim Sum</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ravioli al Vapore</div><div class="menu-item-desc">6 pz</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ravioli alla Piastra</div><div class="menu-item-desc">6 pz</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ravioli di Gamberi</div><div class="menu-item-desc">6 pz</div></div><div class="menu-item-price">€ 5,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Shaomai <span style="font-size:.75rem">烧麦</span></div><div class="menu-item-desc">6 pz</div></div><div class="menu-item-price">€ 6,00</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="menu-section-title">🍝 Noodles &amp; Riso</p>
+          <div class="menu-list">
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti di Riso/Soia con Verdure <span style="font-size:.75rem">什锦蔬菜粉丝</span></div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti di Riso/Soia con Gamberetti <span style="font-size:.75rem">虾仁粉丝</span></div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti di Riso/Soia con Manzo <span style="font-size:.75rem">牛肉粉丝</span></div></div><div class="menu-item-price">€ 7,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti di Riso/Soia con Frutti di Mare <span style="font-size:.75rem">海鲜粉丝</span></div></div><div class="menu-item-price">€ 7,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Riso alla Cantonese <span style="font-size:.75rem">广式炒饭</span></div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Riso con Gamberetti <span style="font-size:.75rem">虾仁炒饭</span></div></div><div class="menu-item-price">€ 6,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Riso con Frutti di Mare <span style="font-size:.75rem">海鲜炒饭</span></div></div><div class="menu-item-price">€ 7,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Riso con Carne Mista <span style="font-size:.75rem">什锦肉炒饭</span></div></div><div class="menu-item-price">€ 7,00</div></div>
+            <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Riso Bianco <span style="font-size:.75rem">米饭</span></div></div><div class="menu-item-price">€ 2,00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COCKTAILS -->
+<section id="cocktails" class="cocktails">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow" data-i18n="cocktail_eyebrow">Bar &amp; Aperitivo</span>
+    <h2 class="section-title"><span data-i18n="cocktail_title1">I nostri </span><em data-i18n="cocktail_title2">Cocktail</em></h2>
+    <hr class="section-divider">
+    <p class="section-desc" data-i18n="cocktail_desc">Inizia o concludi la serata con uno dei nostri cocktail classici. Tutti al prezzo fisso di 6€.</p>
+  </div>
+  <div class="cocktails-layout">
+    <div class="cocktail-img fade-up">
+      <img src="{images['cocktail']}" alt="I nostri cocktail">
+    </div>
+    <div class="fade-up">
+      <div class="cocktail-grid">
+        <div class="cocktail-item"><span class="cocktail-name">Aperol Spritz</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Gin Tonic</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Gin Lemon</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Vodka Lemon</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Vodka Red Bull</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Americano</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Negroni</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Molto</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Cuba Libre</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Margarita</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">High Ball</span><span class="cocktail-price">€ 6</span></div>
+        <div class="cocktail-item"><span class="cocktail-name">Whiskey Coke</span><span class="cocktail-price">€ 6</span></div>
+      </div>
+      <div class="cocktail-note">
+        <strong data-i18n="cocktail_note_title">Tutti i cocktail: 6€</strong><br>
+        <span data-i18n="cocktail_note_text">Disponibili tutto il giorno, dall'aperitivo al dopocena. Chiedi al nostro barman per cocktail personalizzati o analcolici.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KARAOKE -->
+<section id="karaoke" class="karaoke">
+  <div class="karaoke-layout">
+    <div class="karaoke-text fade-up">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n="karaoke_eyebrow">Intrattenimento</span>
+        <h2 class="section-title"><span data-i18n="karaoke_title1">Karaoke </span><em data-i18n="karaoke_title2">incluso</em></h2>
+        <hr class="section-divider" style="margin-left:0;">
+      </div>
+      <p data-i18n="karaoke_p1">Al Ristorante Rosso Fuoco la serata non finisce con il dessert. Il karaoke è incluso nella vostra esperienza: cantate le vostre canzoni preferite in un'atmosfera festosa e conviviale.</p>
+      <p data-i18n="karaoke_p2">Disponibile ogni sera senza costi aggiuntivi, il nostro karaoke è perfetto per feste di compleanno, cene di gruppo, eventi aziendali o semplicemente per trascorrere una serata indimenticabile tra amici.</p>
+      <div class="karaoke-features">
+        <div class="karaoke-feature">
+          <div class="karaoke-feature-icon">🎤</div>
+          <div class="karaoke-feature-title" data-i18n="kf1_title">Karaoke Incluso</div>
+          <div class="karaoke-feature-text" data-i18n="kf1_text">Nessun costo extra. Canta quando vuoi durante la serata.</div>
+        </div>
+        <div class="karaoke-feature">
+          <div class="karaoke-feature-icon">🎵</div>
+          <div class="karaoke-feature-title" data-i18n="kf2_title">Migliaia di Canzoni</div>
+          <div class="karaoke-feature-text" data-i18n="kf2_text">Catalogo multilingue: italiano, inglese, francese, cinese e altro.</div>
+        </div>
+        <div class="karaoke-feature">
+          <div class="karaoke-feature-icon">🖥️</div>
+          <div class="karaoke-feature-title" data-i18n="kf3_title">Maxischermo LED</div>
+          <div class="karaoke-feature-text" data-i18n="kf3_text">Grande schermo LED professionale e audio di qualità per un'esperienza coinvolgente.</div>
+        </div>
+        <div class="karaoke-feature">
+          <div class="karaoke-feature-icon">🎉</div>
+          <div class="karaoke-feature-title" data-i18n="kf4_title">Sala Privata</div>
+          <div class="karaoke-feature-text" data-i18n="kf4_text">Sala riservata con karaoke disponibile per gruppi ed eventi privati.</div>
+        </div>
+      </div>
+      <a href="#prenotazione" class="btn-primary" data-i18n="btn_book_karaoke">Prenota la Tua Serata</a>
+    </div>
+    <div class="karaoke-img fade-up">
+      <img src="{images['karaoke']}" alt="Karaoke Rosso Fuoco">
+    </div>
+  </div>
+</section>
+
+<!-- LE SALE -->
+<section id="sale" class="dining">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow" data-i18n="rooms_eyebrow">Ambienti</span>
+    <h2 class="section-title"><span data-i18n="rooms_title1">Le nostre </span><em data-i18n="rooms_title2">Sale</em></h2>
+    <hr class="section-divider">
+    <p class="section-desc" data-i18n="rooms_desc">Due ambienti distinti per soddisfare ogni esigenza: dalla sala classica italiana alla sala privata con karaoke e tavolo rotondo per grandi gruppi.</p>
+  </div>
+  <div class="dining-grid">
+    <div class="dining-card fade-up">
+      <img src="{images['dining_room_italian']}" alt="Sala Principale">
+      <div class="dining-card-info">
+        <div class="dining-card-title" data-i18n="room1_title">Sala Principale</div>
+        <div class="dining-card-desc" data-i18n="room1_desc">La nostra sala principale accoglie ospiti in un'atmosfera elegante e calda, con tavoli in stile italiano, illuminazione soffusa con LED azzurri e musica di sottofondo. Perfetta per cene romantiche o tra amici.</div>
+      </div>
+    </div>
+    <div class="dining-card fade-up">
+      <img src="{images['dining_room_chinese']}" alt="Sala Privata">
+      <div class="dining-card-info">
+        <div class="dining-card-title" data-i18n="room2_title">Sala Privata con Karaoke</div>
+        <div class="dining-card-desc" data-i18n="room2_desc">La sala privata è dotata di un grande tavolo rotondo con piatto girevole, perfetta per gruppi fino a 14 persone. Include schermo TV con karaoke, cantina vini e sistema audio professionale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALLERGENI -->
+<section class="allergens">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow" data-i18n="allerg_eyebrow">Informazioni</span>
+    <h2 class="section-title"><span data-i18n="allerg_title1">14 Allergeni </span><em data-i18n="allerg_title2">Alimentari</em></h2>
+    <hr class="section-divider">
+    <p class="section-desc" data-i18n="allerg_desc">In caso di allergie e/o intolleranze alimentari chiedi informazioni al nostro personale. (Reg. CE 1169/2010). Possibile contaminazione crociata durante la cottura.</p>
+  </div>
+  <div class="allergen-grid fade-up">
+    <div class="allergen-item"><div class="allergen-num">1</div><div class="allergen-text"><strong>Glutine</strong>Grano, segale, orzo, avena, farro, kamut</div></div>
+    <div class="allergen-item"><div class="allergen-num">2</div><div class="allergen-text"><strong>Crostacei</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">3</div><div class="allergen-text"><strong>Uova</strong>E prodotti a base di uova</div></div>
+    <div class="allergen-item"><div class="allergen-num">4</div><div class="allergen-text"><strong>Pesce</strong>E prodotti a base di pesce</div></div>
+    <div class="allergen-item"><div class="allergen-num">5</div><div class="allergen-text"><strong>Arachidi</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">6</div><div class="allergen-text"><strong>Soia</strong>E prodotti a base di soia</div></div>
+    <div class="allergen-item"><div class="allergen-num">7</div><div class="allergen-text"><strong>Latte</strong>Incluso lattosio</div></div>
+    <div class="allergen-item"><div class="allergen-num">8</div><div class="allergen-text"><strong>Frutta a Guscio</strong>Mandorle, nocciole, noci, pistacchio</div></div>
+    <div class="allergen-item"><div class="allergen-num">9</div><div class="allergen-text"><strong>Sedano</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">10</div><div class="allergen-text"><strong>Senape</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">11</div><div class="allergen-text"><strong>Semi di Sesamo</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">12</div><div class="allergen-text"><strong>Solfiti</strong>Conc. &gt;10mg/kg o 10mg/L</div></div>
+    <div class="allergen-item"><div class="allergen-num">13</div><div class="allergen-text"><strong>Lupini</strong>E prodotti derivati</div></div>
+    <div class="allergen-item"><div class="allergen-num">14</div><div class="allergen-text"><strong>Molluschi</strong>E prodotti derivati</div></div>
+  </div>
+</section>
+
+<!-- PRENOTAZIONE -->
+<section id="prenotazione" class="booking">
+  <div class="booking-layout fade-up">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="book_eyebrow">Riserva il Tuo Posto</span>
+      <h2 class="section-title"><span data-i18n="book_title1">Prenota un </span><em data-i18n="book_title2">Tavolo</em></h2>
+      <hr class="section-divider">
+      <p class="section-desc" data-i18n="book_desc">Usa il nostro sistema di prenotazione online per scegliere il giorno, l'orario e il numero di ospiti. Per gruppi superiori a 10 persone contattaci direttamente.</p>
+    </div>
+    <div class="booking-info">
+      <div class="booking-info-item">
+        <div class="booking-info-icon">🕐</div>
+        <div class="booking-info-title" data-i18n="bi1_title">Orari</div>
+        <div class="booking-info-text" data-i18n="bi1_text">Pranzo: 12:00 – 15:00<br>Cena: 19:00 – 23:30<br>Tutti i giorni</div>
+      </div>
+      <div class="booking-info-item">
+        <div class="booking-info-icon">📞</div>
+        <div class="booking-info-title" data-i18n="bi2_title">Contatti</div>
+        <div class="booking-info-text">info@rossofuoco.it</div>
+      </div>
+      <div class="booking-info-item">
+        <div class="booking-info-icon">📍</div>
+        <div class="booking-info-title" data-i18n="bi3_title">Dove Siamo</div>
+        <div class="booking-info-text" data-i18n="bi3_text">Eralis, Napoli<br>Parcheggio disponibile</div>
+      </div>
+    </div>
+    <div class="booking-widget-wrap">
+      <a class="resos-booking-widget" href="https://ristorante-rosso-fuoco-eralis.resos.com/booking" data-lang="it" data-restaurant-id="nHeGhL7cpXvuWiD7v" data-domain="ristorante-rosso-fuoco-eralis.resos.com" data-i18n="resos_label">Prenota un Tavolo</a>
+      <div id="resos-booking-script-3" style="text-align:center;opacity:0.6;font-size:70%;margin-top:10px;">
+        <a target="_blank" rel="noopener" href="https://resos.com/?utm_source=restaurantsite&utm_medium=bookingwidget">Restaurant booking system by resOS</a>
+      </div>
+      <script type="text/javascript">(function(){{const scr=document.createElement("script");scr.src="https://ristorante-rosso-fuoco-eralis.resos.com/embed/booking/widget.js?ts="+new Date().getTime();document.getElementById("resos-booking-script-3").appendChild(scr);}})();</script>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Rosso <span>Fuoco</span> Eralis</div>
+      <p class="footer-brand-desc" data-i18n="footer_desc">Autentica cucina italiana e cinese con forno a legna, cocktail, karaoke e due sale per ogni occasione. Vi aspettiamo ogni giorno.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_nav">Navigazione</div>
+      <ul class="footer-links">
+        <li><a href="#chi-siamo" data-i18n="nav_about">Chi Siamo</a></li>
+        <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+        <li><a href="#cocktails" data-i18n="nav_cocktails">Cocktail</a></li>
+        <li><a href="#karaoke" data-i18n="nav_karaoke">Karaoke</a></li>
+        <li><a href="#sale" data-i18n="nav_rooms">Le Sale</a></li>
+        <li><a href="#prenotazione" data-i18n="nav_book">Prenota</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_hours">Orari</div>
+      <div class="footer-contact-item"><div class="footer-contact-label" data-i18n="footer_lunch">Pranzo</div><div class="footer-contact-val">12:00 – 15:00</div></div>
+      <div class="footer-contact-item"><div class="footer-contact-label" data-i18n="footer_dinner">Cena</div><div class="footer-contact-val">19:00 – 23:30</div></div>
+      <div class="footer-contact-item"><div class="footer-contact-label" data-i18n="footer_days">Giorni</div><div class="footer-contact-val" data-i18n="footer_everyday">Tutti i giorni</div></div>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_contact">Contatti</div>
+      <div class="footer-contact-item"><div class="footer-contact-label">Email</div><div class="footer-contact-val">info@rossofuoco.it</div></div>
+      <div class="footer-contact-item"><div class="footer-contact-label" data-i18n="footer_address">Indirizzo</div><div class="footer-contact-val">Eralis, Napoli</div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Ristorante Rosso Fuoco Eralis. <span data-i18n="footer_rights">Tutti i diritti riservati.</span></p>
+    <p data-i18n="footer_made">Cucina con amore ❤️</p>
+  </div>
+</footer>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {{
+  it:{{
+    nav_about:'Chi Siamo',nav_menu:'Menu',nav_cocktails:'Cocktail',nav_karaoke:'Karaoke',nav_rooms:'Le Sale',nav_book:'Prenota',
+    hero_eyebrow:'Cucina Italiana · Napoli',
+    hero_title1:'La vera',hero_title2:'cucina italiana',hero_title3:'nel cuore di Eralis',
+    hero_subtitle:'Benvenuti al Ristorante Rosso Fuoco, dove la tradizione napoletana incontra l\'accoglienza autentica. Pizza nel forno a legna, pasta fresca e dessert artigianali.',
+    btn_book:'Prenota un Tavolo',btn_menu:'Scopri il Menu',
+    badge_label:'La nostra specialità',badge_val:'Pizza nel Forno a Legna',
+    about_eyebrow:'La Nostra Storia',about_title1:'Passione per la ',about_title2:'tradizione',
+    about_p1:'Il Ristorante Rosso Fuoco nasce dall\'amore per la cucina italiana autentica. Ogni piatto racconta una storia di famiglia, di ricette tramandate di generazione in generazione.',
+    about_p2:'Il nostro forno a legna è il cuore pulsante della cucina: qui le pizze vengono cotte ad alta temperatura, con impasti lievitati naturalmente per oltre 24 ore, garantendo una digeribilità eccellente e un sapore ineguagliabile.',
+    about_p3:'Oltre alla pizza, offriamo paste fresche, secondi di carne e pesce, una selezione di cucina cinese autentica e dessert artigianali preparati ogni giorno.',
+    stat_dough:'Lievitazione',stat_temp:'Forno a Legna',stat_fresh:'Ingredienti Freschi',btn_discover:'Scopri il Menu',
+    gallery_eyebrow:'I Nostri Piatti',gallery_title1:'Una ',gallery_title2:'festa',gallery_title3:' per gli occhi',
+    gal2:'Pizza Salamino',gal3:'Linguine ai Calamari',gal4:'Spezzatino di Manzo',gal5:'Dessert del Giorno',
+    menu_eyebrow:'La Nostra Proposta',menu_title1:'Il ',menu_title2:'Menu',
+    menu_desc:'Ingredienti freschi, ricette tradizionali e tanta passione in ogni piatto.',
+    tab_pizza:'Pizze',tab_calzoni:'Calzoni',tab_primi:'Primi Piatti',tab_secondi:'Secondi',
+    tab_contorni:'Contorni',tab_dolci:'Dolci & Caffè',tab_bevande:'Bevande',tab_cinese:'Cucina Cinese',
+    pizza_rossa:'🍕 Pizza Rossa',pizza_bianca:'🍕 Pizza Bianca',pizza_speciale:'⭐ Pizza Speciale',
+    speciale_choice:'A scelta dello chef',dolci_title:'🍰 Dolci',caffe_title:'☕ Caffè',
+    bev_soft:'🥤 Analcolici',bev_beer:'🍺 Birre',
+    cocktail_eyebrow:'Bar & Aperitivo',cocktail_title1:'I nostri ',cocktail_title2:'Cocktail',
+    cocktail_desc:'Inizia o concludi la serata con uno dei nostri cocktail classici. Tutti al prezzo fisso di 6€.',
+    cocktail_note_title:'Tutti i cocktail: 6€',
+    cocktail_note_text:'Disponibili tutto il giorno, dall\'aperitivo al dopocena. Chiedi al nostro barman per cocktail personalizzati o analcolici.',
+    karaoke_eyebrow:'Intrattenimento',karaoke_title1:'Karaoke ',karaoke_title2:'incluso',
+    karaoke_p1:'Al Ristorante Rosso Fuoco la serata non finisce con il dessert. Il karaoke è incluso nella vostra esperienza: cantate le vostre canzoni preferite in un\'atmosfera festosa e conviviale.',
+    karaoke_p2:'Disponibile ogni sera senza costi aggiuntivi, il nostro karaoke è perfetto per feste di compleanno, cene di gruppo, eventi aziendali o semplicemente per trascorrere una serata indimenticabile tra amici.',
+    kf1_title:'Karaoke Incluso',kf1_text:'Nessun costo extra. Canta quando vuoi durante la serata.',
+    kf2_title:'Migliaia di Canzoni',kf2_text:'Catalogo multilingue: italiano, inglese, francese, cinese e altro.',
+    kf3_title:'Maxischermo LED',kf3_text:'Grande schermo LED professionale e audio di qualità per un\'esperienza coinvolgente.',
+    kf4_title:'Sala Privata',kf4_text:'Sala riservata con karaoke disponibile per gruppi ed eventi privati.',
+    btn_book_karaoke:'Prenota la Tua Serata',
+    rooms_eyebrow:'Ambienti',rooms_title1:'Le nostre ',rooms_title2:'Sale',
+    rooms_desc:'Due ambienti distinti per soddisfare ogni esigenza: dalla sala classica italiana alla sala privata con karaoke e tavolo rotondo per grandi gruppi.',
+    room1_title:'Sala Principale',room1_desc:'La nostra sala principale accoglie ospiti in un\'atmosfera elegante e calda, con tavoli in stile italiano, illuminazione soffusa con LED azzurri e musica di sottofondo.',
+    room2_title:'Sala Privata con Karaoke',room2_desc:'La sala privata è dotata di un grande tavolo rotondo con piatto girevole, perfetta per gruppi fino a 14 persone. Include schermo TV con karaoke, cantina vini e sistema audio professionale.',
+    allerg_eyebrow:'Informazioni',allerg_title1:'14 Allergeni ',allerg_title2:'Alimentari',
+    allerg_desc:'In caso di allergie e/o intolleranze alimentari chiedi informazioni al nostro personale. (Reg. CE 1169/2010). Possibile contaminazione crociata durante la cottura.',
+    book_eyebrow:'Riserva il Tuo Posto',book_title1:'Prenota un ',book_title2:'Tavolo',
+    book_desc:'Usa il nostro sistema di prenotazione online per scegliere il giorno, l\'orario e il numero di ospiti.',
+    bi1_title:'Orari',bi1_text:'Pranzo: 12:00 – 15:00<br>Cena: 19:00 – 23:30<br>Tutti i giorni',
+    bi2_title:'Contatti',bi3_title:'Dove Siamo',bi3_text:'Eralis, Napoli<br>Parcheggio disponibile',
+    resos_label:'Prenota un Tavolo',
+    footer_desc:'Autentica cucina italiana e cinese con forno a legna, cocktail, karaoke e due sale per ogni occasione.',
+    footer_nav:'Navigazione',footer_hours:'Orari',footer_contact:'Contatti',
+    footer_lunch:'Pranzo',footer_dinner:'Cena',footer_days:'Giorni',footer_everyday:'Tutti i giorni',
+    footer_address:'Indirizzo',footer_rights:'Tutti i diritti riservati.',footer_made:'Cucina con amore ❤️',
+  }},
+  en:{{
+    nav_about:'About Us',nav_menu:'Menu',nav_cocktails:'Cocktails',nav_karaoke:'Karaoke',nav_rooms:'Our Rooms',nav_book:'Book',
+    hero_eyebrow:'Italian Cuisine · Naples',
+    hero_title1:'Authentic',hero_title2:'Italian cooking',hero_title3:'in the heart of Eralis',
+    hero_subtitle:'Welcome to Ristorante Rosso Fuoco, where Neapolitan tradition meets genuine hospitality. Wood-fired pizza, fresh pasta and artisan desserts.',
+    btn_book:'Book a Table',btn_menu:'Explore the Menu',
+    badge_label:'Our speciality',badge_val:'Wood-Fired Pizza',
+    about_eyebrow:'Our Story',about_title1:'A passion for ',about_title2:'tradition',
+    about_p1:'Ristorante Rosso Fuoco was born from a love of authentic Italian cuisine. Every dish tells a family story, with recipes passed down through generations.',
+    about_p2:'Our wood-fired oven is the beating heart of the kitchen: pizzas are cooked at high temperature, with doughs naturally leavened for over 24 hours, ensuring excellent digestibility and unrivalled flavour.',
+    about_p3:'Beyond pizza, we offer fresh pasta, meat and fish dishes, an authentic Chinese cuisine selection, and artisan desserts prepared daily.',
+    stat_dough:'Leavening',stat_temp:'Wood Oven',stat_fresh:'Fresh Ingredients',btn_discover:'Explore the Menu',
+    gallery_eyebrow:'Our Dishes',gallery_title1:'A ',gallery_title2:'feast',gallery_title3:' for the eyes',
+    gal2:'Spicy Salami Pizza',gal3:'Squid Linguine',gal4:'Beef Stew',gal5:"Today's Dessert",
+    menu_eyebrow:'Our Offering',menu_title1:'The ',menu_title2:'Menu',
+    menu_desc:'Fresh ingredients, traditional recipes and plenty of passion in every dish.',
+    tab_pizza:'Pizzas',tab_calzoni:'Calzoni',tab_primi:'First Courses',tab_secondi:'Main Courses',
+    tab_contorni:'Side Dishes',tab_dolci:'Desserts & Coffee',tab_bevande:'Drinks',tab_cinese:'Chinese Cuisine',
+    pizza_rossa:'🍕 Red Pizza',pizza_bianca:'🍕 White Pizza',pizza_speciale:'⭐ Special Pizza',
+    speciale_choice:"Chef's choice",dolci_title:'🍰 Desserts',caffe_title:'☕ Coffee',
+    bev_soft:'🥤 Soft Drinks',bev_beer:'🍺 Beers',
+    cocktail_eyebrow:'Bar & Aperitif',cocktail_title1:'Our ',cocktail_title2:'Cocktails',
+    cocktail_desc:'Start or end your evening with one of our classic cocktails. All at a fixed price of €6.',
+    cocktail_note_title:'All cocktails: €6',
+    cocktail_note_text:"Available all day, from aperitivo to after dinner. Ask our bartender for custom or non-alcoholic options.",
+    karaoke_eyebrow:'Entertainment',karaoke_title1:'Karaoke ',karaoke_title2:'included',
+    karaoke_p1:"At Ristorante Rosso Fuoco the evening doesn't end with dessert. Karaoke is included in your experience — sing your favourite songs in a festive atmosphere.",
+    karaoke_p2:"Available every evening at no extra cost, our karaoke is perfect for birthday parties, group dinners, corporate events or simply spending an unforgettable evening with friends.",
+    kf1_title:'Included Free',kf1_text:'No extra cost. Sing whenever you like during the evening.',
+    kf2_title:'Thousands of Songs',kf2_text:'Multilingual catalogue: Italian, English, French, Chinese and more.',
+    kf3_title:'LED Megascreen',kf3_text:'Professional large LED screen and quality audio for an immersive experience.',
+    kf4_title:'Private Room',kf4_text:'Private karaoke room available for groups and private events.',
+    btn_book_karaoke:'Book Your Evening',
+    rooms_eyebrow:'Dining Rooms',rooms_title1:'Our ',rooms_title2:'Spaces',
+    rooms_desc:'Two distinct settings to suit every need: the classic Italian dining room, and a private room with karaoke and round table for large groups.',
+    room1_title:'Main Dining Room',room1_desc:'Our main dining room welcomes guests in a warm, elegant atmosphere with Italian-style tables, soft blue LED lighting and background music.',
+    room2_title:'Private Room with Karaoke',room2_desc:'The private room features a large round table with a lazy Susan, perfect for groups of up to 14. Includes a karaoke TV, wine cellar and professional audio system.',
+    allerg_eyebrow:'Information',allerg_title1:'14 Food ',allerg_title2:'Allergens',
+    allerg_desc:'If you have allergies or food intolerances please inform our staff. (Reg. EC 1169/2010). Cross-contamination possible during cooking.',
+    book_eyebrow:'Reserve Your Spot',book_title1:'Book a ',book_title2:'Table',
+    book_desc:'Use our online booking system to choose the date, time and number of guests.',
+    bi1_title:'Opening Hours',bi1_text:'Lunch: 12:00 – 15:00<br>Dinner: 19:00 – 23:30<br>Every day',
+    bi2_title:'Contact',bi3_title:'Find Us',bi3_text:'Eralis, Naples<br>Parking available',
+    resos_label:'Book a Table',
+    footer_desc:'Authentic Italian and Chinese cuisine with a wood-fired oven, cocktails, karaoke and two rooms for every occasion.',
+    footer_nav:'Navigation',footer_hours:'Hours',footer_contact:'Contact',
+    footer_lunch:'Lunch',footer_dinner:'Dinner',footer_days:'Days',footer_everyday:'Every day',
+    footer_address:'Address',footer_rights:'All rights reserved.',footer_made:'Cooking with love ❤️',
+  }},
+  fr:{{
+    nav_about:'À Propos',nav_menu:'Menu',nav_cocktails:'Cocktails',nav_karaoke:'Karaoké',nav_rooms:'Nos Salles',nav_book:'Réserver',
+    hero_eyebrow:'Cuisine Italienne · Naples',
+    hero_title1:'La vraie',hero_title2:'cuisine italienne',hero_title3:"au coeur d'Eralis",
+    hero_subtitle:"Bienvenue au Ristorante Rosso Fuoco, où la tradition napolitaine rencontre l'accueil authentique. Pizza au four à bois, pâtes fraîches et desserts artisanaux.",
+    btn_book:'Réserver une Table',btn_menu:'Voir le Menu',
+    badge_label:'Notre spécialité',badge_val:'Pizza au Four à Bois',
+    about_eyebrow:'Notre Histoire',about_title1:'La passion pour la ',about_title2:'tradition',
+    about_p1:"Le Ristorante Rosso Fuoco est né de l'amour de la cuisine italienne authentique. Chaque plat raconte une histoire de famille, avec des recettes transmises de génération en génération.",
+    about_p2:"Notre four à bois est le cœur battant de la cuisine : les pizzas sont cuites à haute température, avec des pâtes levées naturellement pendant plus de 24 heures.",
+    about_p3:"En plus de la pizza, nous proposons des pâtes fraîches, des plats de viande et de poisson, une sélection de cuisine chinoise authentique et des desserts artisanaux préparés chaque jour.",
+    stat_dough:'Levée',stat_temp:'Four à Bois',stat_fresh:'Ingrédients Frais',btn_discover:'Voir le Menu',
+    gallery_eyebrow:'Nos Plats',gallery_title1:'Un ',gallery_title2:'régal',gallery_title3:' pour les yeux',
+    gal2:'Pizza Salami Piquant',gal3:'Linguine aux Calamars',gal4:'Ragoût de Bœuf',gal5:'Dessert du Jour',
+    menu_eyebrow:'Notre Offre',menu_title1:'Le ',menu_title2:'Menu',
+    menu_desc:'Ingrédients frais, recettes traditionnelles et beaucoup de passion dans chaque plat.',
+    tab_pizza:'Pizzas',tab_calzoni:'Calzoni',tab_primi:'Entrées',tab_secondi:'Plats Principaux',
+    tab_contorni:'Accompagnements',tab_dolci:'Desserts & Café',tab_bevande:'Boissons',tab_cinese:'Cuisine Chinoise',
+    pizza_rossa:'🍕 Pizza Rouge',pizza_bianca:'🍕 Pizza Blanche',pizza_speciale:'⭐ Pizza Spéciale',
+    speciale_choice:'Au choix du chef',dolci_title:'🍰 Desserts',caffe_title:'☕ Café',
+    bev_soft:'🥤 Boissons Softs',bev_beer:'🍺 Bières',
+    cocktail_eyebrow:'Bar & Apéritif',cocktail_title1:'Nos ',cocktail_title2:'Cocktails',
+    cocktail_desc:"Commencez ou terminez votre soirée avec l'un de nos cocktails classiques. Tous au prix fixe de 6€.",
+    cocktail_note_title:'Tous les cocktails : 6€',
+    cocktail_note_text:"Disponibles toute la journée. Demandez à notre barman pour des cocktails personnalisés ou sans alcool.",
+    karaoke_eyebrow:'Divertissement',karaoke_title1:'Karaoké ',karaoke_title2:'inclus',
+    karaoke_p1:"Au Ristorante Rosso Fuoco, la soirée ne se termine pas avec le dessert. Le karaoké est inclus dans votre expérience — chantez vos chansons préférées dans une ambiance festive.",
+    karaoke_p2:"Disponible chaque soir sans frais supplémentaires, notre karaoké est parfait pour les anniversaires, les dîners de groupe ou les événements d'entreprise.",
+    kf1_title:'Inclus Gratuitement',kf1_text:'Aucun coût supplémentaire. Chantez quand vous voulez.',
+    kf2_title:'Des Milliers de Chansons',kf2_text:'Catalogue multilingue : italien, anglais, français, chinois et plus.',
+    kf3_title:'Grand Écran LED',kf3_text:"Écran LED professionnel et son de qualité pour une expérience immersive.",
+    kf4_title:'Salle Privée',kf4_text:'Salle privée avec karaoké disponible pour groupes et événements privés.',
+    btn_book_karaoke:'Réserver Votre Soirée',
+    rooms_eyebrow:'Espaces',rooms_title1:'Nos ',rooms_title2:'Salles',
+    rooms_desc:"Deux ambiances distinctes pour répondre à tous vos besoins : la salle italienne classique et la salle privée avec karaoké et table ronde.",
+    room1_title:'Salle Principale',room1_desc:"Notre salle principale accueille les convives dans une atmosphère élégante et chaleureuse avec des tables à l'italienne et une ambiance musicale douce.",
+    room2_title:'Salle Privée avec Karaoké',room2_desc:"La salle privée dispose d'une grande table ronde avec plateau tournant, parfaite pour des groupes jusqu'à 14 personnes.",
+    allerg_eyebrow:'Informations',allerg_title1:'14 Allergènes ',allerg_title2:'Alimentaires',
+    allerg_desc:"En cas d'allergies ou d'intolérances alimentaires, informez notre personnel. (Rég. CE 1169/2010). Contamination croisée possible pendant la cuisson.",
+    book_eyebrow:'Réservez Votre Place',book_title1:'Réserver une ',book_title2:'Table',
+    book_desc:"Utilisez notre système de réservation en ligne pour choisir la date, l'heure et le nombre de convives.",
+    bi1_title:'Horaires',bi1_text:'Déjeuner : 12h00 – 15h00<br>Dîner : 19h00 – 23h30<br>Tous les jours',
+    bi2_title:'Contact',bi3_title:'Nous Trouver',bi3_text:'Eralis, Naples<br>Parking disponible',
+    resos_label:'Réserver une Table',
+    footer_desc:"Cuisine italienne et chinoise authentique avec four à bois, cocktails, karaoké et deux salles pour toutes les occasions.",
+    footer_nav:'Navigation',footer_hours:'Horaires',footer_contact:'Contact',
+    footer_lunch:'Déjeuner',footer_dinner:'Dîner',footer_days:'Jours',footer_everyday:'Tous les jours',
+    footer_address:'Adresse',footer_rights:'Tous droits réservés.',footer_made:'Cuisine avec amour ❤️',
+  }},
+  zh:{{
+    nav_about:'关于我们',nav_menu:'菜单',nav_cocktails:'鸡尾酒',nav_karaoke:'卡拉OK',nav_rooms:'包间',nav_book:'预订',
+    hero_eyebrow:'意大利美食 · 那不勒斯',
+    hero_title1:'正宗',hero_title2:'意大利料理',hero_title3:'在埃拉利斯心脏',
+    hero_subtitle:'欢迎来到Rosso Fuoco餐厅，那不勒斯传统与真挚好客在此相遇。柴火窑烤披萨、新鲜意面和手工甜点。',
+    btn_book:'预订餐桌',btn_menu:'查看菜单',
+    badge_label:'我们的招牌',badge_val:'柴火窑烤披萨',
+    about_eyebrow:'我们的故事',about_title1:'对',about_title2:'传统的热情',
+    about_p1:'Rosso Fuoco餐厅源于对正宗意大利美食的热爱。每道菜都讲述着一个家庭故事，传承了一代又一代的食谱。',
+    about_p2:'我们的柴火窑是厨房跳动的心脏：披萨在高温下烘烤，面团经过24小时以上的自然发酵，保证了出色的消化性和无与伦比的风味。',
+    about_p3:'除披萨外，我们还提供新鲜意面、肉类和鱼类主菜、正宗中国菜精选，以及每天由糕点师傅制作的手工甜点。',
+    stat_dough:'发酵时长',stat_temp:'柴火窑温',stat_fresh:'新鲜食材',btn_discover:'查看菜单',
+    gallery_eyebrow:'我们的菜品',gallery_title1:'视觉',gallery_title2:'盛宴',gallery_title3:'',
+    gal2:'辣香肠披萨',gal3:'鱿鱼意面',gal4:'炖牛肉',gal5:'今日甜点',
+    menu_eyebrow:'我们的菜品',menu_title1:'',menu_title2:'菜单',
+    menu_desc:'新鲜食材、传统食谱，每道菜都充满热情。',
+    tab_pizza:'披萨',tab_calzoni:'卡尔佐内',tab_primi:'第一道菜',tab_secondi:'主菜',
+    tab_contorni:'配菜',tab_dolci:'甜点与咖啡',tab_bevande:'饮料',tab_cinese:'中式料理',
+    pizza_rossa:'🍕 红酱披萨',pizza_bianca:'🍕 白酱披萨',pizza_speciale:'⭐ 特色披萨',
+    speciale_choice:'主厨推荐',dolci_title:'🍰 甜点',caffe_title:'☕ 咖啡',
+    bev_soft:'🥤 软饮',bev_beer:'🍺 啤酒',
+    cocktail_eyebrow:'酒吧与开胃酒',cocktail_title1:'我们的',cocktail_title2:'鸡尾酒',
+    cocktail_desc:'以一杯经典鸡尾酒开始或结束您的夜晚。统一价格6欧元。',
+    cocktail_note_title:'所有鸡尾酒：6欧元',
+    cocktail_note_text:'全天供应，从开胃酒到餐后酒。可向调酒师询问定制或无酒精选项。',
+    karaoke_eyebrow:'娱乐',karaoke_title1:'卡拉OK ',karaoke_title2:'免费包含',
+    karaoke_p1:'在Rosso Fuoco餐厅，晚上不会随甜点结束。卡拉OK已包含在您的体验中——在热闹欢乐的气氛中唱您最喜欢的歌曲。',
+    karaoke_p2:'每晚免费提供，我们的卡拉OK非常适合生日派对、团体晚餐、企业活动，或与朋友共度难忘夜晚。',
+    kf1_title:'免费包含',kf1_text:'无额外费用。晚上任意时间唱歌。',
+    kf2_title:'数千首歌曲',kf2_text:'多语言曲目：意大利语、英语、法语、中文等。',
+    kf3_title:'LED大屏幕',kf3_text:'专业大型LED屏幕和优质音响，带来身临其境的体验。',
+    kf4_title:'私人包间',kf4_text:'提供卡拉OK私人包间，适合团体和私人活动。',
+    btn_book_karaoke:'预订您的夜晚',
+    rooms_eyebrow:'用餐环境',rooms_title1:'我们的',rooms_title2:'包间',
+    rooms_desc:'两个不同的环境满足各种需求：经典意大利餐厅大厅，以及带卡拉OK和圆桌的私人包间。',
+    room1_title:'主餐厅',room1_desc:'我们的主餐厅在优雅温馨的氛围中迎接客人，配有意式风格餐桌、柔和的蓝色LED灯光和背景音乐。',
+    room2_title:'带卡拉OK的私人包间',room2_desc:'私人包间配有大型圆桌和转盘，可容纳多达14人。包含卡拉OK电视、酒窖和专业音响系统。',
+    allerg_eyebrow:'信息',allerg_title1:'14种食物',allerg_title2:'过敏原',
+    allerg_desc:'如有过敏或食物不耐受，请告知我们的工作人员。（欧盟法规CE 1169/2010）。烹饪过程中可能存在交叉污染。',
+    book_eyebrow:'预留您的位置',book_title1:'预订',book_title2:'餐桌',
+    book_desc:'使用我们的在线预订系统选择日期、时间和用餐人数。',
+    bi1_title:'营业时间',bi1_text:'午餐：12:00 – 15:00<br>晚餐：19:00 – 23:30<br>每天开放',
+    bi2_title:'联系方式',bi3_title:'我们的位置',bi3_text:'Eralis, 那不勒斯<br>提供停车场',
+    resos_label:'预订餐桌',
+    footer_desc:'正宗意大利和中国美食，配备柴火窑、鸡尾酒、卡拉OK和两个包间，适合各种场合。',
+    footer_nav:'导航',footer_hours:'营业时间',footer_contact:'联系方式',
+    footer_lunch:'午餐',footer_dinner:'晚餐',footer_days:'营业日',footer_everyday:'每天',
+    footer_address:'地址',footer_rights:'保留所有权利。',footer_made:'用爱烹饪 ❤️',
+  }}
+}};
+
+let currentLang = 'it';
+function setLang(lang) {{
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b => {{ if(b.textContent.trim().toLowerCase() === lang || (lang==='zh' && b.textContent.trim()==='中文')) b.classList.add('active'); }});
+  const t = T[lang] || T['it'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {{
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {{
+      if (el.tagName === 'A' && key === 'resos_label') {{
+        el.textContent = t[key];
+      }} else {{
+        el.innerHTML = t[key];
+      }}
+    }}
+  }});
+  // Update resOS booking widget lang attribute
+  const resoLink = document.querySelector('.resos-booking-widget');
+  if (resoLink) {{
+    const langMap = {{it:'it',en:'en',fr:'fr',zh:'zh'}};
+    resoLink.setAttribute('data-lang', langMap[lang] || 'it');
+  }}
+}}
+
+function showTab(id) {{
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}}
+
+function toggleMenu() {{
+  document.getElementById('navLinks').classList.toggle('open');
+}}
+
+// Intersection Observer for fade-up
+const observer = new IntersectionObserver((entries) => {{
+  entries.forEach(e => {{ if(e.isIntersecting) {{ e.target.classList.add('visible'); }} }});
+}}, {{threshold: 0.1}});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Init lang
+setLang('it');
+</script>
+</body>
+</html>"""
